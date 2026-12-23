@@ -2,6 +2,11 @@
 
 All notable changes to `@arpadroid/signals` will be documented in this file.
 
+## 0.0.2 - 2026-12-23
+
+- Republished the complete generated `dist/@types` tree required by the root and observer subpath exports.
+- Updated `@arpadroid/tools-iso` to the declaration-complete `0.0.2` patch release.
+
 ## 0.0.1 - 2026-12-23
 
 - Added an isomorphic ESM observer mixin with subscribe, signal, unsubscribe, and off helpers.

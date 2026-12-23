@@ -1,6 +1,6 @@
 {
     "name": "@arpadroid/signals",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "description": "ESM pub/sub observer mixin for JavaScript and TypeScript projects",
     "publishConfig": {
         "access": "public"
@@ -69,7 +69,7 @@
     },
     "homepage": "https://github.com/arpadroid/signals#readme",
     "dependencies": {
-        "@arpadroid/tools-iso": "^0.0.1"
+        "@arpadroid/tools-iso": "^0.0.2"
     },
     "devDependencies": {
         "@arpadroid/module": "file:../module",
