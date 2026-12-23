@@ -1,23 +1,21 @@
-<link rel="stylesheet" href="docs-styles.css">
-
 # README - **_`@arpadroid/signals`_**
 
-![version](https://img.shields.io/badge/version-1.0.0-lightblue)
-![node version](https://img.shields.io/badge/node-%3E%3D16.0.0-lightyellow)
-![npm version](https://img.shields.io/badge/npm-%3E%3D8.0.0-pink)
+![version](https://img.shields.io/badge/version-0.0.1-lightblue)
+![node version](https://img.shields.io/badge/node-%3E%3D22.22.0-lightyellow)
+![npm version](https://img.shields.io/badge/npm-%3E%3D10.9.3-pink)
 
->**_Links:_** 📖 [API](API.md) | 📝[Changelog](docs/CHANGELOG.md) | 🤝 [Contributing](#contributing)
+> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/signals) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/signals/issues) | 🤝 [Contributing](#contributing)
 
-> Isomorphic pub/sub observer pattern implementation for JavaScript projects. Works seamlessly in both Node.js and browser environments.
+> Isomorphic pub/sub observer mixin for JavaScript and TypeScript projects. The package ships ES modules with TypeScript declarations for Node.js and browser use.
 
 ## ✨ Features
 
-🔄 **Pub/Sub Pattern** - **Lightweight observer pattern** implementation for event-driven architecture  
-🌍 **Isomorphic** - **Works everywhere** - Node.js, browser, and modern JavaScript environments  
-⚡ **Simple API** - **Easy to use** with intuitive subscribe/unsubscribe methods  
-🎯 **Type Safe** - **TypeScript support** with full type definitions  
-🪶 **Zero Dependencies** - **Minimal footprint** with no external dependencies  
-🔌 **Mixin Support** - **Add to any object** with the observerMixin function
+🔄 **Pub/Sub Pattern** - Lightweight subscribe, emit, and unsubscribe helpers<br>
+🌍 **Isomorphic** - Runs in Node.js and browser environments<br>
+⚡ **Simple API** - Adds observer methods directly to an existing object<br>
+🎯 **Type Safe** - Preserves the concrete object type returned by `observerMixin`<br>
+📦 **Focused Dependency** - Uses `@arpadroid/tools-iso` for its debounce utility<br>
+🌳 **Tree-shakeable** - Side-effect-free ES modules with root and observer subpath exports
 
 <div id="installation"></div>
 
@@ -26,6 +24,8 @@
 ```bash
 npm install @arpadroid/signals
 ```
+
+Node.js 22.22 or newer and npm 10.9.3 or newer are supported for package installation and development.
 
 ## 🚀 Quick Start
 
@@ -57,6 +57,12 @@ instance.doSomething(); // Logs: Event received: { data: 'value' }
 unsubscribe();
 ```
 
+The focused observer subpath exposes the same API:
+
+```javascript
+import { observerMixin, on, off, signal } from '@arpadroid/signals/observerTool';
+```
+
 ### Multiple Subscribers
 
 ```javascript
@@ -72,32 +78,33 @@ instance.signal('data-changed', { value: 42 });
 // Listener 2: { value: 42 }
 ```
 
-### Auto-Unsubscribe
+### Track Unsubscribe Functions
 
 ```javascript
 const instance = new MyClass();
-const otherInstance = new OtherClass();
+const unsubscribes = [];
 
-// Automatically unsubscribe when otherInstance is destroyed
-instance.on('event', callback, otherInstance.unsubscribes);
+instance.on('event', callback, unsubscribes);
+
+// Dispose every tracked subscription together.
+unsubscribes.forEach(unsubscribe => unsubscribe());
 ```
 
 ## 📖 API Reference
 
 ### `observerMixin(instance)`
 
-Adds observer functionality to an object instance.
+Adds observer functionality to an object instance. The returned value preserves the original object's type plus the observer methods.
 
 **Parameters:**
 - `instance` - The object to add observer capabilities to
 
-**Returns:** The modified instance
+**Returns:** The augmented instance
 
 **Example:**
 ```javascript
-const obj = {};
-observerMixin(obj);
-obj.on('event', () => console.log('Event fired!'));
+const model = observerMixin({ name: 'Example' });
+model.on('event', () => console.log(model.name));
 ```
 
 ### `on(signalName, callback, unsubscribes?)`
@@ -173,6 +180,31 @@ const unsub = instance.unsubscribe('event', handler);
 unsub();
 ```
 
+### Diagnostic and Placeholder Exports
+
+The public module also exports `logSignals`, `_logSignals`, `reportSignals`, `dummySignal`, `dummyCallback`, `dummyUnsubscribe`, `dummyListener`, and `dummyOff`. The diagnostic exports support signal inspection, while the dummy exports provide placeholder methods for classes that are later augmented with the mixin.
+
+The observer type declarations include `ObserverType`, `ObserverInstanceType`, `SignalType`, `SignalCallBackType`, `UnsubscribeType`, `ListenerType`, `OffType`, and `ObserverStoreType`.
+
+## 🎯 Module Format and Types
+
+The package is ESM-only (`"type": "module"`) and is available from both `@arpadroid/signals` and `@arpadroid/signals/observerTool`. TypeScript declarations resolve through the `exports` map.
+
+There are no package initialization side effects, so bundlers can tree-shake unused exports. Runtime consumers install `@arpadroid/tools-iso` from the public npm registry; the development build uses `@arpadroid/module` locally in this monorepo checkout.
+
+## 🧑‍💻 Development
+
+```bash
+npm ci
+npm run clean
+npm run build
+npm run check:types
+npm run lint
+npm test
+```
+
+The `prepublishOnly` script runs clean, build, type-check, lint, and test gates against the installed release environment.
+
 ## 🌟 Arpadroid Ecosystem
 
 This module is part of the @arpadroid ecosystem of packages:
@@ -212,4 +244,4 @@ This project has specific architectural goals. If you'd like to contribute:
 
 ## 📄 License
 
-MIT License - see LICENSE file for details.
+MIT License - see [LICENSE](LICENSE) for details.

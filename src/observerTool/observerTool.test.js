@@ -133,7 +133,6 @@ describe('Direct function calls without mixin', () => {
 
         // off and signal don't throw
         expect(() => off.call(context, 'SIGNAL', callback)).not.toThrow();
-        // @ts-expect-error
         expect(() => signal.call(context, 'SIGNAL', 'value')).not.toThrow();
 
         // unsubscribe returns callable function

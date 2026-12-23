@@ -1,7 +1,10 @@
 {
     "name": "@arpadroid/signals",
     "version": "0.0.1",
-    "description": "Isomorphic pub/sub observer pattern implementation for javascript projects",
+    "description": "ESM pub/sub observer mixin for JavaScript and TypeScript projects",
+    "publishConfig": {
+        "access": "public"
+    },
     "keywords": [
         "javascript",
         "isomorphic",
@@ -10,11 +13,13 @@
         "pubsub",
         "events"
     ],
+    "main": "./src/index.js",
     "types": "./dist/@types/types.compiled.d.ts",
     "type": "module",
+    "sideEffects": false,
     "scripts": {
-        "lint": "eslint src/**/*.{js,mjs}",
-        "prepublishOnly": "npm run test && npm run lint && npm run build",
+        "lint": "arpadroid-lint src",
+        "prepublishOnly": "npm run clean && npm run build && npm run check:types && npm run lint && npm test",
         "build": "arpadroid-build --minify",
         "test": "arpadroid-test --jest",
         "test:watch": "npm test -- --watch",
@@ -37,14 +42,21 @@
         }
     },
     "files": [
-        "src/",
-        "dist/",
+        "src/index.js",
+        "src/observerTool/observerTool.js",
+        "src/observerTool/observerTool.types.d.ts",
+        "dist/@types/",
+        "!dist/@types/arpadroid.config.d.ts",
+        "!dist/@types/arpadroid.config.d.ts.map",
+        "!dist/@types/**/*.test.d.ts",
+        "!dist/@types/**/*.test.d.ts.map",
         "README.md",
+        "CHANGELOG.md",
         "LICENSE"
     ],
     "engines": {
-        "node": ">=18.0.0",
-        "npm": ">=9.0.0"
+        "node": ">=22.22.0",
+        "npm": ">=10.9.3"
     },
     "repository": {
         "type": "git",
@@ -57,7 +69,7 @@
     },
     "homepage": "https://github.com/arpadroid/signals#readme",
     "dependencies": {
-        "@arpadroid/tools-iso": "file:../tools-iso"
+        "@arpadroid/tools-iso": "^0.0.1"
     },
     "devDependencies": {
         "@arpadroid/module": "file:../module",

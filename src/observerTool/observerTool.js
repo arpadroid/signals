@@ -10,6 +10,7 @@
  * @typedef {import('./observerTool.types.js').SignalCallBackType} SignalCallBackType
  * @typedef {import('./observerTool.types.js').ListenerType} ListenerType
  * @typedef {import('./observerTool.types.js').OffType} OffType
+ * @typedef {import('./observerTool.types.js').ObserverStoreType} ObserverStoreType
  */
 import { debounce } from '@arpadroid/tools-iso';
 
@@ -101,8 +102,8 @@ export function off(signalName, callback) {
  * Calls all subscribers of a signal.
  * @param {string} signalName
  * @param {unknown} value
- * @param {unknown} param1
- * @param {unknown} param2
+ * @param {unknown} [param1]
+ * @param {unknown} [param2]
  * @returns {void}
  * @this {ObserverType}
  */
@@ -130,15 +131,23 @@ export function unsubscribe(signalName, callback) {
 }
 
 /**
- * Binds the subscribe, callSubscribers, initializeSubscriptions and unsubscribeProperty methods to the instance.
- * @param {ObserverInstanceType} instance
+ * Binds observer methods to an instance and returns its augmented type.
+ * @template {Record<string, any>} T
+ * @param {T} instance
+ * @returns {import('./observerTool.types.js').ObserverInstanceType<T>}
  */
 export function observerMixin(instance) {
-    instance.on = on.bind(instance);
-    instance.signal = signal.bind(instance);
-    instance.unsubscribe = unsubscribe.bind(instance);
-    instance.off = off.bind(instance);
-    instance._observerTool = { callbacks: {} };
+    const observerInstance = /** @type {import('./observerTool.types.js').ObserverInstanceType<T>} */ (
+        instance
+    );
+    observerInstance.on = /** @type {import('./observerTool.types.js').BoundListenerType} */ (
+        on.bind(instance)
+    );
+    observerInstance.signal = signal.bind(instance);
+    observerInstance.unsubscribe = unsubscribe.bind(instance);
+    observerInstance.off = off.bind(instance);
+    observerInstance._observerTool = { callbacks: {} };
+    return observerInstance;
 }
 
 //////////////////////////
