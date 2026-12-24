@@ -71,7 +71,7 @@
     },
     "homepage": "https://github.com/arpadroid/signals#readme",
     "dependencies": {
-        "@arpadroid/tools-iso": "^0.0.3"
+        "@arpadroid/tools-iso": "^0.0.4"
     },
     "devDependencies": {
         "@arpadroid/module": "file:../module",
