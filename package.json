@@ -1,6 +1,6 @@
 {
     "name": "@arpadroid/signals",
-    "version": "1.1.0",
+    "version": "1.1.3",
     "description": "ESM pub/sub observer mixin for JavaScript and TypeScript projects",
     "publishConfig": {
         "access": "public"
@@ -19,7 +19,7 @@
     "sideEffects": false,
     "scripts": {
         "lint": "arpadroid-lint src",
-        "prepublishOnly": "npm run clean && npm run build && npm run check:types && npm run lint && npm test",
+        "prepublishOnly": "arpadroid-prepublish",
         "build": "arpadroid-build --minify",
         "test": "arpadroid-test --jest",
         "test:watch": "npm test -- --watch",
@@ -71,16 +71,37 @@
     },
     "homepage": "https://github.com/arpadroid/signals#readme",
     "dependencies": {
-        "@arpadroid/tools-iso": "^1.1.0"
+        "@arpadroid/tools-iso": "^1.1.3"
     },
     "devDependencies": {
-        "@arpadroid/module": "file:../module",
+        "@arpadroid/module": "^1.1.3",
         "@babel/preset-env": "^8.1.5",
         "@babel/core": "^8.1.9",
         "typescript": "^7.1.2"
     },
     "allowScripts": {
-        "file:../module": true
+        "@arpadroid/module@1.1.3": true,
+        "@parcel/watcher@2.6.0": true,
+        "esbuild@0.28.2": true,
+        "fsevents@2.3.3": true,
+        "jest-console-group-reporter@1.1.1": true,
+        "rs-module-lexer@2.9.0": true
+    },
+    "overrides": {
+        "@types/jsdom": "^30.0.0",
+        "jsdom": "^29.1.1",
+        "@jest/reporters": {
+            "glob": "^15.0.19"
+        },
+        "jest-config": {
+            "glob": "^15.0.19"
+        },
+        "jest-runtime": {
+            "glob": "^15.0.19"
+        },
+        "test-exclude": {
+            "glob": "^15.0.19",
+            "minimatch": "^11.0.8"
+        }
     }
-    
 }
