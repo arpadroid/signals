@@ -8,6 +8,21 @@
 
 > Isomorphic pub/sub observer mixin for JavaScript and TypeScript projects. The package ships ES modules with TypeScript declarations for Node.js and browser use.
 
+<details class="toc">
+<summary><strong>📑 Table Of Contents</strong></summary>
+
+- [Features](#-features)
+- [Installation](#installation)
+- [Quick Start](#-quick-start)
+- [API Reference](#-api-reference)
+- [Module Format and Types](#-module-format-and-types)
+- [Development](#-development)
+- [Arpadroid Ecosystem](#-arpadroid-ecosystem)
+- [Contributing](#contributing)
+- [License](#-license)
+
+</details>
+
 ## ✨ Features
 
 🔄 **Pub/Sub Pattern** - Lightweight subscribe, emit, and unsubscribe helpers<br>
@@ -47,7 +62,7 @@ class MyClass {
 const instance = new MyClass();
 
 // Subscribe to signals
-const unsubscribe = instance.on('something-happened', (data) => {
+const unsubscribe = instance.on('something-happened', data => {
     console.log('Event received:', data);
 });
 
@@ -69,8 +84,8 @@ import { observerMixin, on, off, signal } from '@arpadroid/signals/observerTool'
 const instance = new MyClass();
 
 // Add multiple listeners
-instance.on('data-changed', (data) => console.log('Listener 1:', data));
-instance.on('data-changed', (data) => console.log('Listener 2:', data));
+instance.on('data-changed', data => console.log('Listener 1:', data));
+instance.on('data-changed', data => console.log('Listener 2:', data));
 
 instance.signal('data-changed', { value: 42 });
 // Logs:
@@ -97,11 +112,13 @@ unsubscribes.forEach(unsubscribe => unsubscribe());
 Adds observer functionality to an object instance. The returned value preserves the original object's type plus the observer methods.
 
 **Parameters:**
+
 - `instance` - The object to add observer capabilities to
 
 **Returns:** The augmented instance
 
 **Example:**
+
 ```javascript
 const model = observerMixin({ name: 'Example' });
 model.on('event', () => console.log(model.name));
@@ -112,6 +129,7 @@ model.on('event', () => console.log(model.name));
 Subscribe to a signal.
 
 **Parameters:**
+
 - `signalName` (string) - The name of the signal to subscribe to
 - `callback` (function) - The function to call when the signal is emitted
 - `unsubscribes` (array, optional) - Array to track unsubscribe functions for cleanup
@@ -119,8 +137,9 @@ Subscribe to a signal.
 **Returns:** Function to unsubscribe from the signal
 
 **Example:**
+
 ```javascript
-const unsubscribe = instance.on('my-event', (data) => {
+const unsubscribe = instance.on('my-event', data => {
     console.log('Received:', data);
 });
 
@@ -133,12 +152,14 @@ unsubscribe();
 Emit a signal to all subscribers.
 
 **Parameters:**
+
 - `signalName` (string) - The name of the signal to emit
 - `value` (any) - The primary data to send to subscribers
 - `param1` (any, optional) - Additional parameter
 - `param2` (any, optional) - Additional parameter
 
 **Example:**
+
 ```javascript
 instance.signal('data-updated', { id: 1, name: 'John' });
 instance.signal('status-changed', 'active', previousStatus, timestamp);
@@ -149,12 +170,14 @@ instance.signal('status-changed', 'active', previousStatus, timestamp);
 Unsubscribe from a signal.
 
 **Parameters:**
+
 - `signalName` (string) - The name of the signal
 - `callback` (function) - The callback function to remove
 
 **Example:**
+
 ```javascript
-const handler = (data) => console.log(data);
+const handler = data => console.log(data);
 instance.on('event', handler);
 
 // Later...
@@ -166,14 +189,16 @@ instance.off('event', handler);
 Returns an unsubscribe function for a specific signal and callback.
 
 **Parameters:**
+
 - `signalName` (string) - The name of the signal
 - `callback` (function) - The callback function
 
 **Returns:** Function to unsubscribe
 
 **Example:**
+
 ```javascript
-const handler = (data) => console.log(data);
+const handler = data => console.log(data);
 const unsub = instance.unsubscribe('event', handler);
 
 // Later...
